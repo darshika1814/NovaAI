@@ -86,7 +86,7 @@ To deploy, push to GitHub, create a MySQL-compatible database, and set `GEMINI_A
 
 **Common errors:** `Access denied` means the `DATABASE_URL` user or password doesn't match MySQL. Opening `index.html` directly or through an editor's live server shows "Something went wrong"; use http://localhost:8000.
 
-## Limitations and roadmap
+## Future Enhancement
 
 Replies aren't streamed yet. There's no password reset or email verification, and login throttling is in memory (single instance). Tables are created at startup with no migrations tool.
 
