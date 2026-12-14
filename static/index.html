@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f7fb">
+<title>NovaAI</title>
+<link rel="stylesheet" href="/static/vendor/github.min.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main id="auth" class="card" hidden>
+  <h1>NovaAI</h1>
+  <p id="auth-title">Log in to start chatting</p>
+  <form id="auth-form">
+    <input id="name" placeholder="Name" autocomplete="name" maxlength="80" hidden>
+    <input id="email" type="email" placeholder="Email" autocomplete="email" required>
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button>Log in</button>
+  </form>
+  <p class="error" id="auth-error" role="alert"></p>
+  <button class="link" id="toggle">New here? Create an account</button>
+</main>
+<section id="chat" hidden>
+  <aside id="sidebar">
+    <button id="new-chat">+ New chat</button>
+    <nav id="convos" aria-label="Your chats"></nav>
+    <div class="side-foot">
+      <span id="who"></span>
+      <button class="link" id="logout">Log out</button>
+    </div>
+  </aside>
+  <div id="scrim"></div>
+  <div id="main">
+    <header>
+      <button class="link" id="menu" aria-label="Show chats">☰</button>
+      <strong id="title">New chat</strong>
+    </header>
+    <div id="log" aria-live="polite"></div>
+    <p class="error" id="chat-error" role="alert"></p>
+    <form id="chat-form">
+      <textarea id="input" rows="2" maxlength="4000" placeholder="Ask NovaAI anything" required></textarea>
+      <button id="send">Send</button>
+    </form>
+  </div>
+</section>
+<script src="/static/vendor/marked.js"></script>
+<script src="/static/vendor/purify.min.js"></script>
+<script src="/static/vendor/highlight.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

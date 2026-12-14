@@ -1,0 +1,87 @@
+/* Light theme. Change the colours here and the whole app follows. */
+:root{
+  color-scheme:light;
+  --bg:#f6f7fb;          /* page */
+  --surface:#fff;        /* cards, assistant bubbles, inputs */
+  --sidebar:#eef0f8;
+  --border:#dfe2ee;
+  --text:#1b1d2e;
+  --muted:#5f647c;
+  --accent:#5b4ae0;      /* buttons, your messages */
+  --accent-hover:#4a3ac8;
+  --accent-soft:#e4e1fb; /* selected chat */
+  --link:#4b3bd0;
+  --error:#c62828;
+  --code-bg:#f6f8fa;
+  --code-head:#eaeef3;
+  --inline-code:#e9ebf4;
+  --shadow:0 8px 30px rgba(40,40,100,.10);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);height:100dvh}
+.card{max-width:360px;margin:0 auto;position:relative;top:12vh;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);text-align:center}
+#auth-form{display:flex;flex-direction:column;gap:12px}
+input,textarea{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;width:100%}
+input::placeholder,textarea::placeholder{color:#767b93}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+button:hover:not(:disabled){background:var(--accent-hover)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.link{background:none;color:var(--link);padding:4px 8px}
+.link:hover:not(:disabled){background:none;text-decoration:underline}
+.error{color:var(--error);min-height:1.5em;margin:8px 0}
+#chat{display:flex;height:100%}
+#sidebar{width:260px;flex:none;display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--sidebar);border-right:1px solid var(--border)}
+#new-chat{width:100%}
+#convos{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.convo{display:flex;align-items:center;border-radius:8px}
+.convo:hover{background:#e3e6f3}
+.convo.active{background:var(--accent-soft)}
+.convo .open{flex:1;min-width:0;background:none;text-align:left;padding:8px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.convo .open:hover:not(:disabled){background:none}
+.convo .del{background:none;color:var(--muted);padding:6px 10px}
+.convo .del:hover:not(:disabled){background:none;color:var(--error)}
+.empty{color:var(--muted);text-align:center;padding:12px 0;font-size:14px}
+.side-foot{display:flex;align-items:center;gap:6px;border-top:1px solid var(--border);padding-top:8px}
+#who{flex:1;min-width:0;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#main{flex:1;min-width:0;display:flex;flex-direction:column;max-width:800px;margin:auto;height:100%;padding:0 16px 16px}
+header{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--border)}
+#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#menu,#scrim{display:none}
+#log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:16px 0}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;overflow-wrap:anywhere}
+.user,.plain{white-space:pre-wrap}
+.user{align-self:flex-end;background:var(--accent);color:#fff}
+.model{align-self:flex-start;background:var(--surface);border:1px solid var(--border)}
+#chat-form{display:flex;gap:8px;align-items:end}
+textarea{resize:none}
+.model.md{max-width:100%;min-width:0}
+.md>*:first-child{margin-top:0}
+.md>*:last-child{margin-bottom:0}
+.md p,.md ul,.md ol,.md blockquote,.md .codeblock,.md .tablewrap{margin:0 0 .7em}
+.md ul,.md ol{padding-left:1.4em}
+.md li{margin:.15em 0}
+.md h1,.md h2,.md h3,.md h4{margin:1em 0 .4em;line-height:1.3}
+.md h1{font-size:1.3em}.md h2{font-size:1.2em}.md h3,.md h4{font-size:1.05em}
+.md a{color:var(--link)}
+.md blockquote{border-left:3px solid var(--accent);padding-left:12px;color:var(--muted)}
+.md hr{border:0;border-top:1px solid var(--border);margin:1em 0}
+.md :not(pre)>code{background:var(--inline-code);border-radius:6px;padding:.1em .35em;font:.9em ui-monospace,Consolas,monospace}
+.tablewrap{overflow-x:auto}
+.md table{border-collapse:collapse;font-size:.95em}
+.md th,.md td{border:1px solid var(--border);padding:6px 10px;text-align:left}
+.md th{background:var(--sidebar)}
+.codeblock{border-radius:10px;overflow:hidden;background:var(--code-bg);border:1px solid var(--border)}
+.codehead{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 12px;background:var(--code-head);color:var(--muted);font-size:13px}
+.copy{background:none;color:var(--link);padding:2px 8px;font-size:13px}
+.copy:hover:not(:disabled){background:none;text-decoration:underline}
+.codeblock pre{margin:0;overflow-x:auto}
+.codeblock pre code{display:block;padding:12px;font:13.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre;background:var(--code-bg);color:#24292f;overflow-x:visible}
+@media(max-width:700px){
+  #menu{display:block}
+  #sidebar{position:fixed;inset:0 auto 0 0;z-index:3;transform:translateX(-100%);transition:transform .2s;box-shadow:var(--shadow)}
+  #chat.open #sidebar{transform:none}
+  #chat.open #scrim{display:block;position:fixed;inset:0;z-index:2;background:rgba(20,22,40,.35)}
+}
